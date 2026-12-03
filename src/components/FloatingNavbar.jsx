@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-export default function FloatingNavbar({ visible, onUbicacion, onConfirmar, audioRef }) {
+export default function FloatingNavbar({ visible, onUbicacion, onConfirmar, mostrarConfirmar = true, audioRef }) {
   const [paused, setPaused] = useState(true);
 
   useEffect(() => {
@@ -28,9 +28,11 @@ export default function FloatingNavbar({ visible, onUbicacion, onConfirmar, audi
       <button className="floating-btn-xv" id="btn-ubicacion-xv" title="Ubicación" onClick={onUbicacion}>
         <i className="fas fa-map-marker-alt"></i>
       </button>
-      <button className="floating-btn-xv" id="btn-confirmar-xv" title="Confirmar asistencia" onClick={onConfirmar}>
-        <i className="fas fa-calendar-check"></i>
-      </button>
+      {mostrarConfirmar && (
+        <button className="floating-btn-xv" id="btn-confirmar-xv" title="Confirmar asistencia" onClick={onConfirmar}>
+          <i className="fas fa-calendar-check"></i>
+        </button>
+      )}
       <button
         className={`floating-btn-xv${paused ? " music-paused" : ""}`}
         id="btn-music-xv"

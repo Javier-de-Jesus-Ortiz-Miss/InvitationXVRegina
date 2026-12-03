@@ -98,6 +98,7 @@ export default function App() {
           audioRef={audioRef}
           onUbicacion={() => scrollTo("#detalles")}
           onConfirmar={() => scrollTo("#confirmar")}
+          mostrarConfirmar={config.confirmacion.activa}
         />
         <audio ref={audioRef} id="bg-music-xv" src={config.musica} loop autoPlay={!import.meta.env.DEV} />
         <Footer texto={config.creditos} />
