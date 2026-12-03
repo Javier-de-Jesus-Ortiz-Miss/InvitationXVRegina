@@ -20,6 +20,13 @@ import Footer from "./components/Footer";
 
 export default function App() {
   const isDesktop = useIsDesktop();
+
+  // Siempre empezar arriba (el navegador restauraba la posición anterior)
+  useEffect(() => {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+    document.getElementById("mobile-simulator")?.scrollTo(0, 0);
+  }, []);
   const [ready, setReady] = useState(false);
   const [navVisible, setNavVisible] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);

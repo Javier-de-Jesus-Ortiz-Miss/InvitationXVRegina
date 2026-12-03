@@ -1,7 +1,0 @@
-{
-  "version": "0.0.1",
-  "configurations": [
-    { "name": "react", "runtimeExecutable": "npx", "runtimeArgs": ["vite", "--port", "5173", "--strictPort"], "port": 5173 },
-    { "name": "original", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "5500", "-d", "../InvitationXVKathi"], "port": 5500 }
-  ]
-}

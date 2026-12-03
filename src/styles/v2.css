@@ -107,9 +107,9 @@
 
 .v2-intro-locket {
   position: absolute;
-  top: -2cqw;
+  top: 4cqw;
   right: -4cqw;
-  width: 16cqw;
+  width: 22cqw;
   transform: rotate(8deg);
 }
 
@@ -280,7 +280,7 @@
 
 /* ---------- CÓDIGO DE VESTIMENTA ---------- */
 .v2-dress {
-  padding: 5cqw 2cqw 6cqw;
+  padding: 13cqw 2cqw 6cqw;
 }
 
 .v2-dress-scroll {
@@ -684,4 +684,53 @@ body .floating-navbar-xv .floating-btn-xv.music-paused i {
     animation: none;
     opacity: 0;
   }
+}
+
+/* Sin desplazamiento "suave" global: con scroll-behavior:smooth, al subir o
+   bajar rápido el navegador anima cada salto y se siente atorado.
+   (Los botones de la barra flotante siguen usando scroll suave por JS.) */
+html,
+body,
+#mobile-simulator {
+  scroll-behavior: auto !important;
+}
+
+/* CELULAR: la base daba body{height:150vh} + overflow-x:hidden, lo que convertía
+   al body en un contenedor con su propio scroll DENTRO de la ventana. Había dos
+   scrolls anidados y al subir rápido se frenaba en el primero. Ahora el único
+   scroll es el de la página (overflow-x:clip recorta sin crear scroll propio). */
+@media (max-width: 699px) {
+  html,
+  body {
+    height: auto !important;
+    min-height: 100%;
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+  }
+}
+
+/* Menos espacio antes de la confirmación (el código de vestimenta queda centrado) */
+.confirmation {
+  margin-top: 3rem;
+}
+
+/* Confirmación: título y texto en el centro vertical de la foto
+   (antes iban con posiciones fijas arriba y quedaba espacio vacío abajo). */
+.confirmation .confirmation-header-group,
+.confirmation .confirmation-text-group,
+.confirmation .confirmation-btn-group {
+  position: static;
+  top: auto;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.confirmation .confirmation-text-group {
+  width: 100%;
+  margin-top: 2rem;
+  padding: 0 1rem;
+}
+
+.confirmation .confirmation-btn-group {
+  margin-top: 2rem;
 }
