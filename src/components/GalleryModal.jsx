@@ -1,12 +1,14 @@
 import { createPortal } from "react-dom";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-// Visor de imágenes con animaciones de apertura, cierre y deslizamiento.
+// Visor tipo carrusel: todas las fotos están en una pista horizontal y se
+// desliza entre ellas (botones, flechas del teclado o arrastrando con el dedo).
 export default function GalleryModal({ images, index, onClose }) {
   const [current, setCurrent] = useState(index);
-  const [modalAnim, setModalAnim] = useState("galery-modal-open-anim");
-  const [imgAnim, setImgAnim] = useState("galery-img-fadein");
-  const animating = useRef(false);
+  const [closing, setClosing] = useState(false);
+  const [drag, setDrag] = useState(0);
+  const start = useRef(null);
+  const n = images.length;
 
   useEffect(() => {
     const prev = document.body.style.overflow;
@@ -15,45 +17,61 @@ export default function GalleryModal({ images, index, onClose }) {
   }, []);
 
   const close = useCallback(() => {
-    setModalAnim("galery-modal-close-anim");
-    setImgAnim("galery-img-fadeout");
-    setTimeout(onClose, 250);
+    setClosing(true);
+    setTimeout(onClose, 220);
   }, [onClose]);
 
-  const change = useCallback((dir) => {
-    if (animating.current) return;
-    animating.current = true;
-    setImgAnim(dir > 0 ? "galery-img-slideout-left" : "galery-img-slideout-right");
-    setTimeout(() => {
-      setCurrent((c) => (c + dir + images.length) % images.length);
-      setImgAnim(dir > 0 ? "galery-img-slidein-right" : "galery-img-slidein-left");
-      setTimeout(() => {
-        setImgAnim("");
-        animating.current = false;
-      }, 300);
-    }, 300);
-  }, [images.length]);
+  const go = useCallback((dir) => setCurrent((c) => (c + dir + n) % n), [n]);
 
   useEffect(() => {
     const onKey = (e) => {
-      if (animating.current) return;
       if (e.key === "Escape") close();
-      if (e.key === "ArrowLeft") change(-1);
-      if (e.key === "ArrowRight") change(1);
+      if (e.key === "ArrowLeft") go(-1);
+      if (e.key === "ArrowRight") go(1);
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [close, change]);
+  }, [close, go]);
+
+  const onDown = (e) => { start.current = e.clientX; };
+  const onMove = (e) => { if (start.current !== null) setDrag(e.clientX - start.current); };
+  const onUp = () => {
+    if (start.current === null) return;
+    if (drag < -50) go(1);
+    else if (drag > 50) go(-1);
+    start.current = null;
+    setDrag(0);
+  };
 
   return createPortal(
-    <div id="galery-modal" className={modalAnim} style={{ display: "flex" }}>
-      <div className="galery-modal-overlay" onClick={close}></div>
-      <div className="galery-modal-content">
-        <button className="galery-modal-close" title="Cerrar" onClick={close}>&times;</button>
-        <button className="galery-modal-prev" title="Anterior" onClick={(e) => { e.stopPropagation(); change(-1); }}>&#10094;</button>
-        <img className={`galery-modal-img ${imgAnim}`} src={images[current]} alt={`Galería ${current + 1}`} />
-        <button className="galery-modal-next" title="Siguiente" onClick={(e) => { e.stopPropagation(); change(1); }}>&#10095;</button>
+    <div className={`v2-viewer${closing ? " is-closing" : ""}`} role="dialog" aria-modal="true">
+      <div className="v2-viewer-backdrop" onClick={close} />
+      <button className="v2-viewer-btn v2-viewer-close" title="Cerrar" onClick={close}>&times;</button>
+      <div className="v2-viewer-counter">{current + 1} / {n}</div>
+      <div
+        className="v2-viewer-stage"
+        onPointerDown={onDown}
+        onPointerMove={onMove}
+        onPointerUp={onUp}
+        onPointerCancel={onUp}
+        onClick={(e) => { if (e.target === e.currentTarget) close(); }}
+      >
+        <div
+          className="v2-viewer-track"
+          style={{
+            transform: `translateX(calc(${-current * 100}% + ${drag}px))`,
+            transition: start.current !== null ? "none" : undefined,
+          }}
+        >
+          {images.map((src, i) => (
+            <div className="v2-viewer-slide" key={i} onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
+              <img src={src} alt={`Galería ${i + 1}`} draggable="false" decoding="async" />
+            </div>
+          ))}
+        </div>
       </div>
+      <button className="v2-viewer-btn v2-viewer-prev" title="Anterior" onClick={() => go(-1)}>&#10094;</button>
+      <button className="v2-viewer-btn v2-viewer-next" title="Siguiente" onClick={() => go(1)}>&#10095;</button>
     </div>,
     document.body
   );

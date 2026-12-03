@@ -5,8 +5,7 @@ export default function Confirmation({ imagen, activa = true, onConfirm, ref }) 
     <section className="confirmation" id="confirmar" ref={ref}>
       <img src={imagen} alt="Asistencia" className="attendance-bg" />
       <div className="confirmation-text-group fade-in-opacity">
-        <div className="confirmation-text">¡Quiero compartir este momento tan esperado contigo!</div>
-        <div className="confirmation-text">Por favor ayudanos confirmando tu asistencia.</div>
+        <div className="confirmation-text">Espero contar con tu asistencia para hacer la noche más especial</div>
       </div>
       {activa && (
         <div className="confirmation-btn-group fade-in-opacity">
