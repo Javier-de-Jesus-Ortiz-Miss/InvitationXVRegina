@@ -1,0 +1,687 @@
+.v2 {
+  container-type: inline-size;
+
+  --v2-bg: #f8ebe3;
+  --v2-maroon: #8a2c2c;
+  --v2-maroon-dark: #4e1010;
+  --v2-gold: #b8893c;
+  --v2-gold-light: #d4b36a;
+
+  --v2-font-script: "MonteCarlo", cursive;
+  --v2-font-caps: "Alice", serif;
+  --v2-font-body: "Lora", serif;
+}
+
+
+.v2-section,
+.v2-section * {
+  overflow: visible;
+}
+
+.v2-section {
+  position: relative;
+  overflow: clip !important;
+  background: var(--v2-bg);
+  color: var(--v2-maroon);
+  text-align: center;
+}
+
+.v2-section img {
+  display: block;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+.v2-flip-x {
+  transform: scaleX(-1);
+}
+
+.v2-ornament {
+  width: 50cqw;
+  margin: 0 auto;
+}
+
+.v2-script-title {
+  font-family: var(--v2-font-script);
+  font-weight: 400;
+  color: var(--v2-gold);
+  font-size: 12cqw;
+  line-height: 1.1;
+}
+
+.v2-smallcaps-title {
+  font-family: var(--v2-font-caps);
+  font-variant: small-caps;
+  font-weight: 400;
+  color: var(--v2-gold);
+  font-size: 9cqw;
+  line-height: 1.1;
+}
+
+.v2-btn-gold {
+  display: inline-block;
+  margin-top: 4cqw;
+  padding: 0.5cqw 2.4cqw;
+  border: 0.4cqw solid #c9a24e;
+  border-radius: 1.2cqw;
+  background: linear-gradient(
+    100deg,
+    #c9b680 0%,
+    #e4d7ad 22%,
+    #cdbb86 45%,
+    #e8dcb4 68%,
+    #c7b37c 100%
+  );
+  box-shadow:
+    inset 0 0 0 0.3cqw rgba(255, 245, 215, 0.45),
+    0 0.3cqw 0.8cqw rgba(120, 90, 30, 0.2);
+  color: #fff;
+  font-family: var(--v2-font-body);
+  font-weight: 600;
+  font-size: 2.8cqw;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-shadow: 0 0.2cqw 0.6cqw rgba(110, 80, 25, 0.45);
+  transition: filter 0.2s;
+}
+
+.v2-btn-gold:hover {
+  filter: brightness(1.05);
+}
+
+/* ---------- INTRO ---------- */
+.v2-intro {
+  padding: 7cqw 12cqw 6cqw;
+}
+
+.v2-intro-text {
+  margin: 4cqw 0;
+  font-family: var(--v2-font-body);
+  font-style: italic;
+  font-size: 4cqw;
+  line-height: 1.75;
+}
+
+.v2-intro-locket {
+  position: absolute;
+  top: -2cqw;
+  right: -4cqw;
+  width: 16cqw;
+  transform: rotate(8deg);
+}
+
+.v2-intro-bookmark {
+  position: absolute;
+  top: 46cqw;
+  left: -1cqw;
+  width: 9cqw;
+  transform: rotate(-14deg);
+}
+
+/* ---------- PADRES Y PADRINOS ---------- */
+.v2-family {
+  min-height: 128cqw;
+  padding: 22cqw 8cqw 34cqw;
+}
+
+.v2-family-lamp {
+  position: absolute;
+  top: 2cqw;
+  left: -1cqw;
+  width: 21cqw;
+  /* volteado: el soporte queda pegado a la pared (borde izquierdo) */
+  transform: scaleX(-1);
+}
+
+.v2-family-corner-tr {
+  position: absolute;
+  top: 3cqw;
+  right: 3cqw;
+  width: 46cqw;
+  transform: scaleX(-1);
+}
+
+.v2-family-corner-bl {
+  position: absolute;
+  bottom: 3cqw;
+  left: 3cqw;
+  width: 46cqw;
+  transform: scaleY(-1);
+}
+
+.v2-family-clock {
+  position: absolute;
+  bottom: 2cqw;
+  right: 1cqw;
+  width: 33cqw;
+}
+
+.v2-family-content {
+  position: relative;
+  z-index: 1;
+}
+
+.v2-family-intro {
+  font-family: var(--v2-font-body);
+  font-style: italic;
+  font-size: 4.2cqw;
+  margin-bottom: 4cqw;
+}
+
+.v2-family-group + .v2-family-group {
+  margin-top: 6cqw;
+}
+
+.v2-family-group .v2-smallcaps-title {
+  margin-bottom: 3cqw;
+}
+
+.v2-family-name {
+  font-family: var(--v2-font-body);
+  font-style: italic;
+  font-size: 4.4cqw;
+  line-height: 1.6;
+}
+
+/* ---------- CUÁNDO Y DÓNDE ---------- */
+.v2-details {
+  padding: 8cqw 13cqw 10cqw;
+}
+
+.v2-details-border {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 8cqw;
+  background: url("/img/voluta-vertical.webp") repeat-y center top / 100% auto;
+}
+
+.v2-details-border-left {
+  left: 0.5cqw;
+}
+
+.v2-details-border-right {
+  right: 0.5cqw;
+  transform: scaleX(-1);
+}
+
+.v2-details-kicker {
+  font-family: var(--v2-font-script);
+  color: var(--v2-gold);
+  font-size: 6.5cqw;
+}
+
+.v2-details-title {
+  font-family: var(--v2-font-caps);
+  font-variant: small-caps;
+  font-weight: 400;
+  color: var(--v2-maroon);
+  font-size: 7.6cqw;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.v2-event-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 4cqw;
+  margin-top: 10cqw;
+}
+
+/* Más aire entre Misa y Recepción */
+.v2-event-row + .v2-event-row {
+  margin-top: 22cqw;
+}
+
+.v2-event-info .v2-script-title {
+  margin-bottom: 2cqw;
+}
+
+.v2-event-data {
+  font-family: var(--v2-font-caps);
+  font-variant: small-caps;
+  font-size: 4.2cqw;
+  line-height: 1.25;
+  margin-top: 5cqw;
+}
+
+.v2-event-address {
+  margin-top: 1cqw;
+  font-family: var(--v2-font-body);
+  font-style: italic;
+  font-size: 3.3cqw;
+  line-height: 1.3;
+}
+
+.v2-event-figure {
+  position: relative;
+}
+
+.v2-event-figure-misa img:first-child {
+  width: 38cqw;
+  margin-left: -1cqw;
+}
+
+.v2-event-figure-extra {
+  position: absolute;
+  right: -3cqw;
+  bottom: -9cqw;
+  width: 21cqw;
+}
+
+.v2-event-figure-recepcion img {
+  width: 32cqw;
+  margin-left: auto;
+}
+
+/* ---------- CÓDIGO DE VESTIMENTA ---------- */
+.v2-dress {
+  padding: 5cqw 2cqw 6cqw;
+}
+
+.v2-dress-scroll {
+  position: relative;
+  width: 96cqw;
+  margin: 0 auto;
+}
+
+.v2-dress-scroll-img {
+  width: 100%;
+}
+
+.v2-dress-text {
+  position: absolute;
+  inset: 0 18cqw 10cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.v2-dress-title {
+  font-family: var(--v2-font-script);
+  font-size: 7.6cqw;
+  line-height: 1.1;
+}
+
+.v2-dress-value {
+  font-family: var(--v2-font-body);
+  font-size: 6cqw;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.v2-dress-cameo {
+  position: absolute;
+  left: 50%;
+  bottom: -4cqw;
+  width: 15cqw;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 0.6cqw 1cqw rgba(0, 0, 0, 0.3));
+}
+
+/* ---------- REGALO ---------- */
+.v2-gift {
+  padding: 8cqw 4cqw 6cqw;
+}
+
+.v2-gift-row {
+  display: grid;
+  grid-template-columns: 40cqw 1fr;
+  align-items: center;
+  gap: 3cqw;
+  margin: 4cqw 0;
+}
+
+.v2-gift-box {
+  width: 40cqw;
+}
+
+.v2-gift-text {
+  padding-right: 4cqw;
+  font-family: var(--v2-font-body);
+  font-size: 3.9cqw;
+  line-height: 1.5;
+}
+
+.v2-gift-title {
+  font-style: italic;
+  margin-bottom: 1cqw;
+}
+
+.v2-gift-feather {
+  position: absolute;
+  right: 2cqw;
+  bottom: 14cqw;
+  width: 15cqw;
+}
+
+/* ---------- GALERÍA ---------- */
+.v2-gallery {
+  padding: 4cqw 0 12cqw;
+}
+
+.v2-gallery-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  margin-bottom: 6cqw;
+  gap: 2cqw;
+}
+
+.v2-gallery-header img {
+  width: 100%;
+}
+
+.v2-gallery-title {
+  color: var(--v2-maroon);
+  font-size: 14cqw;
+  padding: 0 1cqw;
+}
+
+.v2-gallery .galery-images {
+  /* mismo margen lateral que la sección .galery de la base */
+  width: auto;
+  margin-left: 3vw;
+  margin-right: 3vw;
+}
+
+@media (min-width: 700px) {
+  .v2-gallery .galery-images {
+    margin-left: 1.2rem;
+    margin-right: 1.2rem;
+  }
+}
+
+/* Las fotos de la base se recortan en cuadro */
+.v2-section .galery-img {
+  overflow: hidden;
+}
+
+.v2-gallery-text {
+  padding: 0 10cqw;
+  font-family: var(--v2-font-caps);
+  font-variant: small-caps;
+  font-size: 4.6cqw;
+  line-height: 1.5;
+  color: #7a4a2a;
+}
+
+.v2-gallery-thanks {
+  margin-top: 2cqw;
+  font-family: var(--v2-font-script);
+  font-size: 8.5cqw;
+  color: var(--v2-maroon);
+}
+
+
+/* Fondo general igual al de las secciones (incluye el pie de página) */
+#mobile-simulator {
+  background: #f8ebe3;
+}
+
+@media (max-width: 699px) {
+  body {
+    background-color: #f8ebe3;
+  }
+}
+
+/* ---------- PALETA VINO: fondo de escritorio y barra flotante ---------- */
+@media (min-width: 700px) {
+  body {
+    background-color: #923231;
+  }
+}
+
+body .floating-navbar-xv {
+  background: var(--v2-bg, #f8ebe3);
+  border: 1.5px solid #c9a24e;
+  box-shadow: 0 2px 10px rgba(78, 16, 16, 0.25);
+}
+
+body .floating-navbar-xv .floating-btn-xv {
+  background: #923231;
+  border-color: #923231;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(78, 16, 16, 0.2);
+}
+
+body .floating-navbar-xv .floating-btn-xv i,
+body .floating-navbar-xv .floating-btn-xv svg {
+  color: #fff;
+}
+
+body .floating-navbar-xv .floating-btn-xv:active,
+body .floating-navbar-xv .floating-btn-xv:focus,
+body .floating-navbar-xv .floating-btn-xv.music-paused {
+  background: #fff;
+  border-color: #923231;
+  color: #923231;
+}
+
+body .floating-navbar-xv .floating-btn-xv:active i,
+body .floating-navbar-xv .floating-btn-xv:focus i,
+body .floating-navbar-xv .floating-btn-xv.music-paused i {
+  color: #923231;
+}
+
+/* En celular las fotos de fondo (portada, cuenta regresiva y confirmación) usan z-index:-1 (stylesheet base); con fondo
+   en #mobile-simulator quedaba tapada. Creamos un contexto de apilamiento
+   en la portada para que la foto quede detrás del texto pero visible. */
+.cover,
+.countdown,
+.confirmation {
+  isolation: isolate;
+}
+
+/* ---------- PORTADA: ajustes sobre la base ---------- */
+/* Foto un poco más oscura (base: 0.8) */
+.cover .cover-image {
+  filter: brightness(0.68);
+}
+
+/* El bloque de texto se mide en cqw (% del ancho de la portada) y sus
+   líneas van en flujo normal: así la separación entre "MIS XV AÑOS",
+   el nombre y la fecha es siempre la misma en cualquier resolución. */
+.cover {
+  container-type: inline-size;
+  /* unidad: 1% del ancho, pero sin pasar de 0.5% del alto (pantallas bajas) */
+  --u: min(1cqw, 0.5vh);
+}
+
+.cover .cover-text-group {
+  position: absolute;
+  top: 65%;
+  left: 0;
+  right: 0;
+  width: 100%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+
+.cover .cover-text-group > div {
+  position: static;
+  transform: none;
+  width: 100%;
+  margin: 0;
+}
+
+.cover .cover-text-group p {
+  margin: 0;
+  padding: 0;
+}
+
+.cover .text-cover {
+  font-size: calc(var(--u) * 4.2);
+}
+
+.cover .cover-text-group > .name-cover {
+  margin-top: calc(var(--u) * -1);
+  font-size: calc(var(--u) * 27);
+  line-height: 1.05;
+  /* un poco a la izquierda para centrar ópticamente la R */
+  transform: translateX(calc(var(--u) * -3));
+}
+
+.cover .cover-text-group > .text-date {
+  margin-top: calc(var(--u) * 6);
+  font-size: calc(var(--u) * 3.4);
+}
+
+/* La base pone overflow-x:hidden a todo (*), lo que recorta la cola de la "g"
+   del nombre. Se restaura y se da más alto de línea. */
+.cover .cover-text-group,
+.cover .cover-text-group > div,
+.cover .cover-text-group p {
+  overflow: visible !important;
+}
+
+.cover .cover-text-group > .name-cover {
+  line-height: 1.3;
+  margin-top: calc(var(--u) * -3);
+  margin-bottom: calc(var(--u) * -2);
+}
+
+/* ---------- PANTALLA DE CARGA con la paleta vino/dorado ---------- */
+#loader-xv {
+  background: #f8ebe3;
+}
+
+#loader-xv .loader-spinner {
+  border-color: #e6d3b3;
+  border-top-color: #923231;
+}
+
+#loader-xv .loader-text {
+  color: #923231;
+}
+
+/* Cuenta regresiva: la sección toma la proporción de la foto (620x868)
+   para que se vea completa, sin recortes. */
+.countdown {
+  height: auto !important;
+  aspect-ratio: 620 / 868;
+}
+
+.countdown .countdown-bg {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Foto de la cuenta regresiva más oscura (base: 0.4) */
+.countdown .countdown-bg {
+  filter: brightness(0.3);
+}
+
+/* ---------- CUENTA REGRESIVA: cada número con su etiqueta debajo ---------- */
+.countdown {
+  container-type: inline-size;
+}
+
+.v2-cd {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  color: #fff;
+  text-shadow: 1px 1px 8px #0006;
+}
+
+.v2-cd-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 22cqw;
+}
+
+/* los dos puntos van entre columnas, a la altura del número */
+.v2-cd-item:not(:last-child)::after {
+  content: ":";
+  position: absolute;
+  right: -1.5cqw;
+  top: 0;
+  width: 3cqw;
+  text-align: center;
+  font-family: "Lora", serif;
+  font-size: 11cqw;
+  line-height: 1.1;
+}
+
+.v2-cd-num {
+  font-family: "Lora", serif;
+  font-size: 11cqw;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.v2-cd-label {
+  margin-top: 0.5cqw;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 200;
+  font-size: 3cqw;
+  letter-spacing: 0.04em;
+}
+
+/* La base pone overflow-x:hidden a todo (*) y recortaba los ":" que salen
+   de cada columna. */
+.v2-cd,
+.v2-cd-item,
+.v2-cd-item span {
+  overflow: visible !important;
+}
+
+/* Botón "Ver más" de la galería */
+.v2-gallery-more {
+  margin: 2cqw 0 8cqw;
+  padding: 1cqw 5cqw;
+  font-size: 3.4cqw;
+  cursor: pointer;
+}
+
+/* ---------- BOTONES DORADOS: destello blanco de izquierda a derecha ---------- */
+.v2-btn-gold {
+  position: relative;
+  overflow: hidden !important; /* recorta el destello al borde del botón */
+}
+
+.v2-btn-gold::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 40%;
+  background: linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.75) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-150%) skewX(-20deg);
+  animation: v2-btn-shine 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes v2-btn-shine {
+  0% {
+    transform: translateX(-150%) skewX(-20deg);
+  }
+  45%,
+  100% {
+    transform: translateX(350%) skewX(-20deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v2-btn-gold::after {
+    animation: none;
+    opacity: 0;
+  }
+}

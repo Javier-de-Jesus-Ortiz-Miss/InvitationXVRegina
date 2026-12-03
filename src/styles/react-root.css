@@ -1,0 +1,6 @@
+/* #root (contenedor de React) no debe generar caja propia:
+   así #mobile-simulator se comporta como hijo directo de <body>,
+   igual que en el HTML original (centrado, sombra y bordes redondeados). */
+#root {
+  display: contents;
+}
