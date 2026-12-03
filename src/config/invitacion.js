@@ -24,7 +24,7 @@ const invitacion = {
   introduccion:
     "Agradezco a Dios por cada bendición en mi vida y a mis padres, por su amor y por hacer posible este sueño, acompañándome en cada momento. Hoy inicia un nuevo camino, lleno de retos y esperanzas, una etapa que marca el comienzo de grandes ilusiones. Este día tan especial e inolvidable ha llegado, y queremos compartirlo con ustedes.",
 
-  padres: ["Sra. Alba Fabiola Ku Ceh", "Sr. Bardo Antonio May Lopez"],
+  padres: ["Sra. Alba Fabiola Ku Ceh", "Sr. Bardo Antonio May López"],
   padrinos: ["Sra. Cecilia Mercedes Ku Ceh", "Sr. Julio César Koh May"],
 
   cuentaRegresiva: {
