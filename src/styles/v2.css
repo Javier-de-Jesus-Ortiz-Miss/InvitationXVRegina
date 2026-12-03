@@ -734,3 +734,17 @@ body,
 .confirmation .confirmation-btn-group {
   margin-top: 2rem;
 }
+
+/* Botones del visor de fotos (cerrar, anterior, siguiente): vino en lugar de rosa */
+body .galery-modal-close:hover,
+body .galery-modal-prev:hover,
+body .galery-modal-next:hover,
+body .galery-modal-close:active,
+body .galery-modal-prev:active,
+body .galery-modal-next:active,
+body .galery-modal-close:focus,
+body .galery-modal-prev:focus,
+body .galery-modal-next:focus {
+  background: rgba(146, 50, 49, 0.95);
+  outline: none;
+}
