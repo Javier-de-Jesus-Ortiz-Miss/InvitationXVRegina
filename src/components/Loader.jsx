@@ -22,7 +22,11 @@ export default function Loader({ onDone }) {
 
   useEffect(() => {
     let timer;
+    const inicio = Date.now();
+    const MINIMO = 1500; // el loading se ve al menos este tiempo (ms)
     const finish = () => {
+      const falta = MINIMO - (Date.now() - inicio);
+      if (falta > 0) { timer = setTimeout(finish, falta); return; }
       setFading(true);
       timer = setTimeout(() => {
         setHidden(true);
@@ -47,7 +51,11 @@ export default function Loader({ onDone }) {
           </svg>
           <span>R</span>
         </div>
-        <div className="loader-name">Regina</div>
+        <div className="loader-name" aria-label="Regina">
+          {"Regina".split("").map((c, i) => (
+            <span key={i} style={{ animationDelay: `${0.3 + i * 0.16}s` }}>{c}</span>
+          ))}
+        </div>
         <div className="loader-text">Recibiendo invitación</div>
         <div className="loader-dots"><i></i><i></i><i></i></div>
       </div>

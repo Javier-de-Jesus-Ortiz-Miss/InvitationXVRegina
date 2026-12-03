@@ -2,6 +2,11 @@ import { useState } from "react";
 import { img } from "../config/invitacion";
 import GalleryModal from "./GalleryModal";
 
+// Filas que aparecen al pulsar "Ver más": hacen el mismo fundido que el resto
+const aparecer = (el) => {
+  if (el) requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("visible")));
+};
+
 export default function Gallery({ images, visibles = 6, ref }) {
   const [open, setOpen] = useState(null);
   const [expandida, setExpandida] = useState(false);
@@ -20,7 +25,11 @@ export default function Gallery({ images, visibles = 6, ref }) {
       {/* Fotos en filas de 2, igual que la invitación base */}
       <div className="galery-images">
         {rows.map((row, r) => (
-          <div key={r} className={`galery-img-row fade-in-opacity${r * 2 >= visibles ? " visible" : ""}`}>
+          <div
+            key={r}
+            className="galery-img-row fade-in-opacity"
+            ref={r * 2 >= visibles ? aparecer : undefined}
+          >
             {row.map(({ src, i }) => (
               <div key={i} className="galery-img galery-img-photo" onClick={() => setOpen(i)}>
                 <img src={src} alt={`Galería ${i + 1}`} />

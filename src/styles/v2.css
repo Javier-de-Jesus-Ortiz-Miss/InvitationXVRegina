@@ -930,3 +930,26 @@ body .galery-modal-next:focus {
   .loader-ring, .loader-monogram span, .loader-dots i { animation: none; }
   .loader-ring { stroke-dashoffset: 0; }
 }
+
+/* El trazo final de la R se cortaba por el overflow-x del CSS base */
+.loader-monogram span,
+.loader-name,
+.loader-name span {
+  overflow: visible !important;
+}
+.loader-monogram span { padding: 0 0.15em; }
+/* Nombre que se va escribiendo letra por letra */
+.loader-name { display: flex; }
+.loader-name span {
+  opacity: 0;
+  transform: translateY(0.15em);
+  animation: loader-type 0.35s ease-out forwards;
+  animation-play-state: paused;
+}
+.loader-content.is-ready .loader-name span { animation-play-state: running; }
+@keyframes loader-type {
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader-name span { animation: none; opacity: 1; transform: none; }
+}
